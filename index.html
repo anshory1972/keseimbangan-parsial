@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keseimbangan Parsial Jangka Pendek</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f7f9; --ink:#1d2430; --muted:#5d6878; --line:#d5dae1; --axis:#3a4452;
+  --dd:#1f5fa8; --ss:#d9731a; --ac:#7a3fa0; --tr:#2a8a4a; --cost:#d9731a; --pi:#1d2430;
+  --ic:#1f5fa8; --bl:#2a8a4a; --guide:#9aa3af; --accent:#1f5fa8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14181f; --panel:#1c222b; --ink:#e6e9ee; --muted:#9aa4b2; --line:#323b47; --axis:#b8c0cc;
+    --dd:#6ea8ff; --ss:#f0a050; --ac:#c08ae6; --tr:#5cc580; --cost:#f0a050; --pi:#e6e9ee;
+    --ic:#6ea8ff; --bl:#5cc580; --guide:#6b7480; --accent:#6ea8ff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{padding:18px 16px 8px;max-width:1500px;margin:0 auto}
+h1{font-size:22px;margin:0 0 2px}
+.by{color:var(--muted);margin:0}
+main{max-width:1500px;margin:0 auto;padding:8px 16px 24px;display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.controls h2{font-size:14px;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.controls h2:first-child{margin-top:0}
+.ctl{margin:8px 0 10px}
+.ctl .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ctl .val{font-variant-numeric:tabular-nums;font-weight:600}
+.ctl .base{color:var(--muted);font-size:12px}
+.ctl input{width:100%;accent-color:var(--accent);margin:2px 0 0}
+.fixed{font-size:13px;color:var(--muted);margin:6px 0 10px}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.legend{font-size:13px;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.legend svg{vertical-align:middle}
+.diagram{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.diagram svg{display:block;width:100%;min-width:820px;height:auto}
+svg text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.note{max-width:1500px;margin:0 auto;padding:0 16px 32px}
+.note section{max-width:900px}
+.note h2{font-size:17px;margin:18px 0 6px}
+.note p,.note li{margin:4px 0}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Alat Peraga Analisis Keseimbangan Parsial Jangka Pendek</h1>
+  <p class="by">oleh Dr. Arief Anshory Yusuf (Universitas Padjadjaran)</p>
+</header>
+
+<main>
+  <aside class="controls" id="controls">
+    <h2>Konsumen</h2>
+    <div id="grp-c"></div>
+    <div class="fixed">Harga barang lain p<sub>z</sub> = 1 (tetap)</div>
+    <h2>Produsen</h2>
+    <div id="grp-p"></div>
+    <button id="reset" type="button">Kembali ke nilai awal</button>
+    <div class="legend">
+      <div><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4"/></svg> Awal (nilai dasar)</div>
+      <div><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--ink)" stroke-width="2.6"/></svg> Akhir (setelah perubahan)</div>
+      <div><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--guide)" stroke-width="1" stroke-dasharray="2 3"/></svg> Garis bantu keseimbangan</div>
+    </div>
+  </aside>
+
+  <div class="diagram"><svg id="fig" viewBox="0 0 1300 840" role="img" aria-label="Diagram keseimbangan parsial"></svg></div>
+</main>
+
+<div class="note">
+<section>
+  <h2>Tujuan</h2>
+  <p>Alat peraga ini mendemonstrasikan keseimbangan parsial jangka pendek, yaitu kondisi keseimbangan (ekuilibrium) antara permintaan pasar dan penawaran pasar sebuah barang, beserta kondisi pelaku ekonomi representatif (konsumen dan produsen) yang mewakilinya. Semuanya ditampilkan dalam satu diagram yang saling terkait.</p>
+  <p>Untuk mata kuliah pengantar, mahasiswa bisa langsung menggunakan diagram untuk melihat efek dari berbagai parameter atau variabel. Untuk mata kuliah lanjutan, mahasiswa bisa membaca catatan terpisah tentang bagaimana diagram-diagram tersebut diturunkan.</p>
+  <p>Geser slider di sebelah kiri. Garis putus-putus menunjukkan kondisi awal. Garis tebal menunjukkan kondisi akhir.</p>
+
+  <h2>Asumsi</h2>
+  <ol>
+    <li>Terdapat H konsumen identik yang memaksimumkan utility Cobb-Douglas u = q<sub>d</sub><sup>θ</sup> z<sup>1−θ</sup> dengan kendala anggaran y = p q<sub>d</sub> + p<sub>z</sub> z. Di sini q<sub>d</sub> adalah jumlah barang q, z adalah jumlah barang z, y adalah pendapatan, p adalah harga barang q dan p<sub>z</sub> adalah harga barang z.</li>
+    <li>Terdapat N produsen identik dengan teknologi produksi Cobb-Douglas q<sub>s</sub> = K<sup>α</sup> L<sup>β</sup>. Produsen memaksimumkan profit jangka pendek, yaitu profit = TR − SC = p q<sub>s</sub> − [rK + w (q<sub>s</sub>/K<sup>α</sup>)<sup>1/β</sup>]. Di sini TR adalah total revenue (penerimaan), SC adalah short-run cost (biaya jangka pendek), r adalah sewa kapital, K adalah jumlah kapital, w adalah upah dan q<sub>s</sub> adalah jumlah output yang diproduksi (supply).</li>
+    <li>Jangka pendek adalah kondisi di mana perusahaan hanya bisa mengubah input tenaga kerja dan tidak bisa mengubah kapital.</li>
+  </ol>
+
+  <h2>Persamaan yang digunakan</h2>
+  <ul>
+    <li>Permintaan individu: q<sub>d</sub> = θy/p. Permintaan barang lain: z = (1−θ)y/p<sub>z</sub>.</li>
+    <li>Permintaan pasar: Q<sub>d</sub> = Hθy/p.</li>
+    <li>Penawaran produsen individu (dari p = MC): q<sub>s</sub> = (βpK<sup>α/β</sup>/w)<sup>β/(1−β)</sup>. Penawaran pasar: Q<sub>s</sub> = N q<sub>s</sub>.</li>
+    <li>Harga keseimbangan (Q<sub>d</sub> = Q<sub>s</sub>): P = (Hθy/N)<sup>1−β</sup> (w/(βK<sup>α/β</sup>))<sup>β</sup>.</li>
+    <li>Biaya rata-rata: AC = SC/q<sub>s</sub>. Sewa kapital r hanya mengubah biaya tetap rK, sehingga r tidak mengubah harga dan kuantitas keseimbangan jangka pendek.</li>
+  </ul>
+  <p class="muted">Versi web dari alat peraga Excel <i>partial-equilibrium-1.01.xlsx</i>. Persamaan dan nilai awal sama dengan file Excel.</p>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var PZ = 1;
+var BASE = {theta:0.5, y:50, H:100, w:0.5, alpha:0.6, beta:0.4, K:2, r:5, N:100};
+// slider ranges follow the Excel scroll bars; the lower ends are moved off zero to avoid division by zero
+var DEFS = [
+  {k:"theta", grp:"c", label:"Parameter utility", sym:"θ", min:0.01, max:0.99, step:0.01, dec:2},
+  {k:"y",     grp:"c", label:"Pendapatan",        sym:"y", min:1,    max:100,  step:1,    dec:0},
+  {k:"H",     grp:"c", label:"Jumlah konsumen",   sym:"H", min:1,    max:200,  step:1,    dec:0},
+  {k:"w",     grp:"p", label:"Upah",              sym:"w", min:0.01, max:2,    step:0.01, dec:2},
+  {k:"alpha", grp:"p", label:"Parameter produksi",sym:"α", min:0,    max:1,    step:0.01, dec:2},
+  {k:"beta",  grp:"p", label:"Parameter produksi",sym:"β", min:0.01, max:0.99, step:0.01, dec:2},
+  {k:"K",     grp:"p", label:"Kapital",           sym:"K", min:0.1,  max:4,    step:0.1,  dec:1},
+  {k:"r",     grp:"p", label:"Sewa kapital",      sym:"r", min:0,    max:10,   step:0.1,  dec:1},
+  {k:"N",     grp:"p", label:"Jumlah produsen",   sym:"N", min:1,    max:200,  step:1,    dec:0}
+];
+var cur = Object.assign({}, BASE);
+
+function fmt(v, d){
+  if (!isFinite(v)) return "–";
+  return v.toLocaleString("id-ID", {minimumFractionDigits:d, maximumFractionDigits:d});
+}
+
+// ---------- model ----------
+function model(s){
+  var m = {s:s};
+  m.qsOf = function(p){ return Math.pow(s.beta*p*Math.pow(s.K, s.alpha/s.beta)/s.w, s.beta/(1-s.beta)); };
+  m.cost = function(q){ return s.r*s.K + s.w*Math.pow(q/Math.pow(s.K, s.alpha), 1/s.beta); };
+  m.mc   = function(q){ return (s.w/s.beta)*Math.pow(q, 1/s.beta-1)*Math.pow(s.K, -s.alpha/s.beta); };
+  m.P  = Math.pow(s.H*s.theta*s.y/s.N, 1-s.beta)*Math.pow(s.w/(s.beta*Math.pow(s.K, s.alpha/s.beta)), s.beta);
+  m.Q  = s.H*s.theta*s.y/m.P;
+  m.q  = m.Q/s.H;
+  m.z  = (1-s.theta)*s.y/PZ;
+  m.u  = Math.pow(m.q, s.theta)*Math.pow(m.z, 1-s.theta);
+  m.qs = m.Q/s.N;
+  m.TR = m.P*m.qs;
+  m.C  = m.cost(m.qs);
+  m.pi = m.TR - m.C;
+  m.AC = m.C/m.qs;
+  return m;
+}
+window.peModel = model; // exposed for checking against the Excel values
+
+// ---------- drawing helpers ----------
+var NS = "http://www.w3.org/2000/svg";
+var svg = document.getElementById("fig");
+function el(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var a in attrs) e.setAttribute(a, attrs[a]);
+  (parent || svg).appendChild(e);
+  return e;
+}
+function txt(x, y, s, attrs, parent){
+  var a = Object.assign({x:x, y:y, "font-size":13}, attrs || {});
+  var t = el("text", a, parent); t.textContent = s; return t;
+}
+
+// panel layout: three columns, two rows; panels in one row share the price axis,
+// panels in one column share the quantity axis
+var COL = [[80,410],[515,845],[945,1275]];
+var ROW = [[60,350],[480,770]];
+function panel(id, c, r, xmax, ymin, ymax, xstep, ystep, title, xlab, ylab){
+  return {id:id, x0:COL[c][0], x1:COL[c][1], y0:ROW[r][1], y1:ROW[r][0],
+          xmax:xmax, ymin:ymin, ymax:ymax, xstep:xstep, ystep:ystep, title:title, xlab:xlab, ylab:ylab};
+}
+var PANELS = {
+  cons: panel("cons", 0, 0, 20, 0, 100, 5, 20, "Pilihan konsumen", "q, permintaan individu", "z, barang lain"),
+  ind:  panel("ind",  0, 1, 20, 0, 10, 5, 2, "Permintaan individu", "q, permintaan individu", "p, harga"),
+  mkt:  panel("mkt",  1, 1, 1000, 0, 10, 200, 2, "Permintaan dan penawaran pasar", "Q, kuantitas pasar", "p, harga"),
+  firm: panel("firm", 2, 1, 10, 0, 10, 2, 2, "Produsen individu: harga, MC, AC", "q, penawaran produsen individu", "p, MC, AC"),
+  prof: panel("prof", 2, 0, 10, -25, 75, 2, 25, "Produsen individu: penerimaan, biaya, profit", "q, penawaran produsen individu", "penerimaan, biaya, profit")
+};
+function sx(P, v){ return P.x0 + (v/P.xmax)*(P.x1-P.x0); }
+function sy(P, v){ return P.y0 - ((v-P.ymin)/(P.ymax-P.ymin))*(P.y0-P.y1); }
+function clampPx(v){ return Math.max(-2000, Math.min(4000, v)); }
+
+function pathFrom(P, pts){
+  var d = "", pen = false;
+  for (var i=0;i<pts.length;i++){
+    var x = pts[i][0], y = pts[i][1];
+    if (!isFinite(x) || !isFinite(y)) { pen = false; continue; }
+    var X = clampPx(sx(P,x)), Y = clampPx(sy(P,y));
+    d += (pen ? "L" : "M") + X.toFixed(1) + " " + Y.toFixed(1);
+    pen = true;
+  }
+  return d;
+}
+function sample(a, b, n, f){
+  var out = [];
+  for (var i=0;i<=n;i++){ var t = a + (b-a)*i/n; out.push(f(t)); }
+  return out;
+}
+
+// static layers
+var defs = el("defs", {});
+var layerAxes = el("g", {});
+var layerGuide = el("g", {});
+var layerCurves = el("g", {});
+var layerPts = el("g", {});
+var layerTable = el("g", {});
+
+Object.keys(PANELS).forEach(function(k){
+  var P = PANELS[k];
+  var cp = el("clipPath", {id:"clip-"+k}, defs);
+  el("rect", {x:P.x0, y:P.y1, width:P.x1-P.x0, height:P.y0-P.y1}, cp);
+  var g = el("g", {}, layerAxes);
+  // grid and ticks
+  for (var v=0; v<=P.xmax+1e-9; v+=P.xstep){
+    var X = sx(P,v);
+    el("line", {x1:X, y1:P.y0, x2:X, y2:P.y1, stroke:"var(--line)", "stroke-width":0.7}, g);
+    txt(X, P.y0+16, fmt(v,0), {"text-anchor":"middle", "font-size":11, fill:"var(--muted)"}, g);
+  }
+  for (var w=P.ymin; w<=P.ymax+1e-9; w+=P.ystep){
+    var Y = sy(P,w);
+    el("line", {x1:P.x0, y1:Y, x2:P.x1, y2:Y, stroke:"var(--line)", "stroke-width":0.7}, g);
+    txt(P.x0-6, Y+4, fmt(w,0), {"text-anchor":"end", "font-size":11, fill:"var(--muted)"}, g);
+  }
+  if (P.ymin < 0){
+    el("line", {x1:P.x0, y1:sy(P,0), x2:P.x1, y2:sy(P,0), stroke:"var(--axis)", "stroke-width":1}, g);
+  }
+  el("line", {x1:P.x0, y1:P.y0, x2:P.x1, y2:P.y0, stroke:"var(--axis)", "stroke-width":1.2}, g);
+  el("line", {x1:P.x0, y1:P.y0, x2:P.x0, y2:P.y1, stroke:"var(--axis)", "stroke-width":1.2}, g);
+  txt((P.x0+P.x1)/2, P.y1-12, P.title, {"text-anchor":"middle", "font-size":14, "font-weight":600}, g);
+  txt((P.x0+P.x1)/2, P.y0+36, P.xlab, {"text-anchor":"middle", "font-size":12, fill:"var(--muted)"}, g);
+  var ly = (P.y0+P.y1)/2, lx = P.x0-44;
+  txt(lx, ly, P.ylab, {"text-anchor":"middle", "font-size":12, fill:"var(--muted)", transform:"rotate(-90 "+lx+" "+ly+")"}, g);
+});
+
+// ---------- draw dynamic content ----------
+function curve(P, pts, color, base, label){
+  var d = pathFrom(P, pts);
+  if (!d) return;
+  var a = {d:d, fill:"none", stroke:color, "clip-path":"url(#clip-"+P.id+")", "stroke-linejoin":"round"};
+  if (base){ a["stroke-width"] = 1.6; a["stroke-dasharray"] = "6 4"; a.opacity = 0.75; }
+  else { a["stroke-width"] = 2.6; }
+  el("path", a, layerCurves);
+}
+function dot(P, x, y, color, base){
+  if (!isFinite(x) || !isFinite(y)) return;
+  if (x < 0 || x > P.xmax || y < P.ymin || y > P.ymax) return;
+  el("circle", {cx:sx(P,x), cy:sy(P,y), r: base ? 4 : 5.5,
+    fill: base ? "var(--bg)" : color, stroke:color, "stroke-width":2}, layerPts);
+}
+function vguide(Ptop, Pbot, v, base){
+  if (!isFinite(v) || v < 0 || v > Pbot.xmax) return;
+  var X = sx(Pbot, v);
+  el("line", {x1:X, y1:Pbot.y0, x2:X, y2:Ptop.y1, stroke:"var(--guide)", "stroke-width": base ? 0.9 : 1.2,
+    "stroke-dasharray":"2 3"}, layerGuide);
+}
+function hguide(Pleft, Pright, v, base){
+  if (!isFinite(v) || v < Pleft.ymin || v > Pleft.ymax) return;
+  var Y = sy(Pleft, v);
+  el("line", {x1:Pleft.x0, y1:Y, x2:Pright.x1, y2:Y, stroke:"var(--guide)", "stroke-width": base ? 0.9 : 1.2,
+    "stroke-dasharray":"2 3"}, layerGuide);
+}
+function tag(P, x, y, s, color, anchor){
+  txt(x, y, s, {fill:color, "font-size":13, "font-weight":600, "text-anchor":anchor || "start"}, layerCurves);
+}
+
+function drawCase(m, base){
+  var s = m.s, Pn = PANELS;
+  var ic = base ? "var(--muted)" : null;
+  // guides
+  vguide(Pn.cons, Pn.ind, m.q, base);
+  vguide(Pn.prof, Pn.firm, m.qs, base);
+  vguide(Pn.mkt, Pn.mkt, m.Q, base);
+  hguide(Pn.ind, Pn.firm, m.P, base);
+
+  // consumer: indifference curve and budget line
+  var ICp = sample(0.02, 20, 500, function(q){ return [q, Math.pow(m.u/Math.pow(q, s.theta), 1/(1-s.theta))]; });
+  curve(Pn.cons, ICp, "var(--ic)", base);
+  curve(Pn.cons, [[0, s.y/PZ], [s.y/m.P, 0]], "var(--bl)", base);
+  dot(Pn.cons, m.q, m.z, "var(--ic)", base);
+
+  // individual demand
+  var D1 = sample(0.02, 10, 500, function(p){ return [s.theta*s.y/p, p]; });
+  curve(Pn.ind, D1, "var(--dd)", base);
+  dot(Pn.ind, m.q, m.P, "var(--dd)", base);
+
+  // market
+  var DD = sample(0.02, 10, 500, function(p){ return [s.H*s.theta*s.y/p, p]; });
+  var SS = sample(0, 10, 500, function(p){ return [s.N*m.qsOf(p), p]; });
+  curve(Pn.mkt, DD, "var(--dd)", base);
+  curve(Pn.mkt, SS, "var(--ss)", base);
+  dot(Pn.mkt, m.Q, m.P, "var(--ink)", base);
+
+  // firm: MC (= supply) and AC, price line
+  var MC = sample(0, 10, 500, function(q){ return [q, m.mc(q)]; });
+  var AC = sample(0.02, 10, 500, function(q){ return [q, m.cost(q)/q]; });
+  curve(Pn.firm, MC, "var(--ss)", base);
+  curve(Pn.firm, AC, "var(--ac)", base);
+  dot(Pn.firm, m.qs, m.P, "var(--ss)", base);
+  dot(Pn.firm, m.qs, m.AC, "var(--ac)", base);
+
+  // firm: revenue, cost, profit
+  var TRc = sample(0, 10, 200, function(q){ return [q, m.P*q]; });
+  var Cc  = sample(0, 10, 500, function(q){ return [q, m.cost(q)]; });
+  var PIc = sample(0, 10, 500, function(q){ return [q, m.P*q - m.cost(q)]; });
+  curve(Pn.prof, TRc, "var(--tr)", base);
+  curve(Pn.prof, Cc, "var(--cost)", base);
+  curve(Pn.prof, PIc, "var(--pi)", base);
+  dot(Pn.prof, m.qs, m.TR, "var(--tr)", base);
+  dot(Pn.prof, m.qs, m.C, "var(--cost)", base);
+  dot(Pn.prof, m.qs, m.pi, "var(--pi)", base);
+}
+
+function curveLabels(){
+  var Pn = PANELS;
+  function key(P, row, color, s){
+    var x = P.x1 - 118, y = P.y1 + 16 + row*17;
+    el("rect", {x:x-5, y:y-13, width:122, height:17, fill:"var(--bg)", opacity:0.92}, layerCurves);
+    el("line", {x1:x, y1:y-4, x2:x+18, y2:y-4, stroke:color, "stroke-width":2.6}, layerCurves);
+    txt(x+24, y, s, {"font-size":12}, layerCurves);
+  }
+  key(Pn.cons, 0, "var(--ic)", "kurva indiferen");
+  key(Pn.cons, 1, "var(--bl)", "garis anggaran");
+  key(Pn.ind, 0, "var(--dd)", "permintaan");
+  key(Pn.mkt, 0, "var(--dd)", "DD (permintaan)");
+  key(Pn.mkt, 1, "var(--ss)", "SS (penawaran)");
+  key(Pn.firm, 0, "var(--ss)", "MC (penawaran)");
+  key(Pn.firm, 1, "var(--ac)", "AC");
+  key(Pn.prof, 0, "var(--tr)", "penerimaan (TR)");
+  key(Pn.prof, 1, "var(--cost)", "biaya (SC)");
+  key(Pn.prof, 2, "var(--pi)", "profit");
+}
+
+function drawTable(m0, m1){
+  var x0 = 520, y = 78;
+  txt(x0, y-20, "Hasil keseimbangan", {"font-size":14, "font-weight":600}, layerTable);
+  var cols = [x0, x0+175, x0+240, x0+310];
+  var head = ["", "Awal", "Akhir", "Ubah %"];
+  head.forEach(function(h,i){ txt(cols[i] + (i ? 50 : 0), y, h, {"font-size":12, fill:"var(--muted)", "text-anchor": i ? "end" : "start"}, layerTable); });
+  el("line", {x1:x0, y1:y+6, x2:x0+360, y2:y+6, stroke:"var(--line)"}, layerTable);
+  var rows = [
+    ["Harga keseimbangan, P", "P", 2],
+    ["Kuantitas pasar, Q", "Q", 1],
+    ["Permintaan individu, q", "q", 2],
+    ["Barang lain, z", "z", 2],
+    ["Utility, u", "u", 2],
+    ["Output per produsen, qₛ", "qs", 2],
+    ["Penerimaan, TR", "TR", 2],
+    ["Biaya, SC", "C", 2],
+    ["Biaya rata-rata, AC", "AC", 2],
+    ["Profit", "pi", 2]
+  ];
+  rows.forEach(function(r, i){
+    var yy = y + 26 + i*24;
+    var a = m0[r[1]], b = m1[r[1]];
+    var ch = (Math.abs(a) > 1e-12) ? (b/a - 1)*100 : NaN;
+    if (i % 2 === 0) el("rect", {x:x0-4, y:yy-16, width:368, height:22, fill:"var(--panel)"}, layerTable);
+    txt(cols[0], yy, r[0], {"font-size":13}, layerTable);
+    txt(cols[1]+50, yy, fmt(a, r[2]), {"font-size":13, "text-anchor":"end"}, layerTable);
+    txt(cols[2]+50, yy, fmt(b, r[2]), {"font-size":13, "text-anchor":"end", "font-weight":600}, layerTable);
+    var chs = !isFinite(ch) ? "–" : (Math.abs(ch) < 0.005 ? "0,00" : (ch > 0 ? "+" : "") + fmt(ch, 2));
+    txt(cols[3]+50, yy, chs, {"font-size":13, "text-anchor":"end", fill:"var(--muted)"}, layerTable);
+  });
+}
+
+function clear(g){ while (g.firstChild) g.removeChild(g.firstChild); }
+var mBase = model(BASE);
+function render(){
+  [layerGuide, layerCurves, layerPts, layerTable].forEach(clear);
+  var m1 = model(cur);
+  drawCase(mBase, true);
+  drawCase(m1, false);
+  curveLabels();
+  drawTable(mBase, m1);
+}
+
+// ---------- controls ----------
+var inputs = {};
+DEFS.forEach(function(d){
+  var box = document.createElement("div"); box.className = "ctl";
+  var id = "in-" + d.k;
+  box.innerHTML = '<div class="top"><label for="'+id+'">'+d.label+' ('+d.sym+')</label>' +
+    '<span class="val" id="v-'+d.k+'"></span></div>' +
+    '<input type="range" id="'+id+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" value="'+BASE[d.k]+'">' +
+    '<div class="base">awal: '+fmt(BASE[d.k], d.dec)+'</div>';
+  document.getElementById("grp-" + d.grp).appendChild(box);
+  var inp = box.querySelector("input");
+  inputs[d.k] = inp;
+  function upd(){
+    cur[d.k] = parseFloat(inp.value);
+    document.getElementById("v-"+d.k).textContent = fmt(cur[d.k], d.dec);
+    render();
+  }
+  inp.addEventListener("input", upd);
+  document.getElementById("v-"+d.k).textContent = fmt(BASE[d.k], d.dec);
+});
+document.getElementById("reset").addEventListener("click", function(){
+  DEFS.forEach(function(d){ inputs[d.k].value = BASE[d.k]; cur[d.k] = BASE[d.k];
+    document.getElementById("v-"+d.k).textContent = fmt(BASE[d.k], d.dec); });
+  render();
+});
+render();
+})();
+</script>
+</body>
+</html>

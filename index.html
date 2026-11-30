@@ -19,28 +19,30 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-header{padding:18px 16px 8px;max-width:1500px;margin:0 auto}
-h1{font-size:22px;margin:0 0 2px}
+header{padding:8px 16px 2px;max-width:1900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+h1{font-size:19px;margin:0}
 .by{color:var(--muted);margin:0}
-main{max-width:1500px;margin:0 auto;padding:8px 16px 24px;display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
-@media (max-width:900px){main{grid-template-columns:1fr}}
-.controls{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-.controls h2{font-size:14px;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+main{max-width:1900px;margin:0 auto;padding:6px 16px 16px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.controls h2{font-size:11px;line-height:1.3;margin:6px 0 2px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .controls h2:first-child{margin-top:0}
-.ctl{margin:8px 0 10px}
-.ctl .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ctl{margin:0 0 4px}
+.ctl .top{display:flex;justify-content:space-between;gap:6px;font-size:12px;line-height:1.3;white-space:nowrap}
 .ctl .val{font-variant-numeric:tabular-nums;font-weight:600}
-.ctl .base{color:var(--muted);font-size:12px}
-.ctl input{width:100%;accent-color:var(--accent);margin:2px 0 0}
-.fixed{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.ctl .base{color:var(--muted);font-size:10.5px;font-weight:400;margin-right:5px}
+.ctl input{width:100%;accent-color:var(--accent);margin:0;height:16px;display:block}
+.fixed{font-size:11px;line-height:1.3;color:var(--muted);margin:2px 0 4px}
 button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--accent)}
-.legend{font-size:13px;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+#reset{width:100%;margin:0 0 6px;padding:4px 8px;font-size:12px;font-weight:600;color:var(--accent);border-color:var(--accent)}
+button:hover{background:var(--panel)}
+.legend{font-size:11px;line-height:1.45;color:var(--muted);margin-top:6px;border-top:1px solid var(--line);padding-top:5px}
 .legend svg{vertical-align:middle}
 .diagram{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.diagram svg{display:block;width:100%;min-width:820px;height:auto}
+.diagram svg{display:block;width:100%;height:auto;max-height:calc(100vh - 56px)}
+@media (max-width:900px){.diagram svg{min-width:820px;max-height:none}}
 svg text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.note{max-width:1500px;margin:0 auto;padding:0 16px 32px}
+.note{max-width:1900px;margin:0 auto;padding:0 16px 32px}
 .note section{max-width:900px}
 .note h2{font-size:17px;margin:18px 0 6px}
 .note p,.note li{margin:4px 0}
@@ -50,17 +52,17 @@ svg text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,A
 <body>
 <header>
   <h1>Alat Peraga Analisis Keseimbangan Parsial Jangka Pendek</h1>
-  <p class="by">oleh Dr. Arief Anshory Yusuf (Universitas Padjadjaran)</p>
+  <p class="by">oleh Arief Anshory Yusuf (Universitas Padjadjaran)</p>
 </header>
 
 <main>
   <aside class="controls" id="controls">
+    <button id="reset" type="button">↺ Kembalikan parameter awal</button>
     <h2>Konsumen</h2>
     <div id="grp-c"></div>
     <div class="fixed">Harga barang lain p<sub>z</sub> = 1 (tetap)</div>
     <h2>Produsen</h2>
     <div id="grp-p"></div>
-    <button id="reset" type="button">Kembali ke nilai awal</button>
     <div class="legend">
       <div><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4"/></svg> Awal (nilai dasar)</div>
       <div><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--ink)" stroke-width="2.6"/></svg> Akhir (setelah perubahan)</div>
@@ -68,7 +70,7 @@ svg text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,A
     </div>
   </aside>
 
-  <div class="diagram"><svg id="fig" viewBox="0 0 1300 840" role="img" aria-label="Diagram keseimbangan parsial"></svg></div>
+  <div class="diagram"><svg id="fig" viewBox="16 30 1274 785" role="img" aria-label="Diagram keseimbangan parsial"></svg></div>
 </main>
 
 <div class="note">
@@ -373,9 +375,8 @@ DEFS.forEach(function(d){
   var box = document.createElement("div"); box.className = "ctl";
   var id = "in-" + d.k;
   box.innerHTML = '<div class="top"><label for="'+id+'">'+d.label+' ('+d.sym+')</label>' +
-    '<span class="val" id="v-'+d.k+'"></span></div>' +
-    '<input type="range" id="'+id+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" value="'+BASE[d.k]+'">' +
-    '<div class="base">awal: '+fmt(BASE[d.k], d.dec)+'</div>';
+    '<span><span class="base">awal '+fmt(BASE[d.k], d.dec)+'</span><span class="val" id="v-'+d.k+'"></span></span></div>' +
+    '<input type="range" id="'+id+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" value="'+BASE[d.k]+'">';
   document.getElementById("grp-" + d.grp).appendChild(box);
   var inp = box.querySelector("input");
   inputs[d.k] = inp;

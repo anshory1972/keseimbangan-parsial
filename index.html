@@ -3,100 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Keseimbangan Parsial Jangka Pendek</title>
 <style>
 :root{
-  --bg:#ffffff; --panel:#f6f7f9; --ink:#1d2430; --muted:#5d6878; --line:#d5dae1; --axis:#3a4452;
-  --dd:#1f5fa8; --ss:#d9731a; --ac:#7a3fa0; --tr:#2a8a4a; --cost:#d9731a; --pi:#1d2430;
-  --ic:#1f5fa8; --bl:#2a8a4a; --guide:#9aa3af; --accent:#1f5fa8;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#14181f; --panel:#1c222b; --ink:#e6e9ee; --muted:#9aa4b2; --line:#323b47; --axis:#b8c0cc;
-    --dd:#6ea8ff; --ss:#f0a050; --ac:#c08ae6; --tr:#5cc580; --cost:#f0a050; --pi:#e6e9ee;
-    --ic:#6ea8ff; --bl:#5cc580; --guide:#6b7480; --accent:#6ea8ff;
-  }
+  color-scheme:light;
+  --page:#eef2f7; --card:#ffffff; --ink:#152238; --text:#3c4a60; --muted:#637089; --line:#e2e8f0; --grid:#eef1f6; --axis:#b3bdcc;
+  --navy:#14304f; --dd:#2a78d6; --ss:#d9661a; --ac:#6a4fc0; --tr:#14946a; --pi:#152238; --ic:#2a78d6; --bl:#c2458a;
+  --guide0:#c6ceda; --guide1:#76839a;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-header{padding:8px 16px 2px;max-width:1900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
-h1{font-size:19px;margin:0}
-.by{color:var(--muted);margin:0}
-main{max-width:1900px;margin:0 auto;padding:6px 16px 16px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start}
-@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.controls{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.controls h2{font-size:11px;line-height:1.3;margin:6px 0 2px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.controls h2:first-child{margin-top:0}
-.ctl{margin:0 0 4px}
-.ctl .top{display:flex;justify-content:space-between;gap:6px;font-size:12px;line-height:1.3;white-space:nowrap}
-.ctl .val{font-variant-numeric:tabular-nums;font-weight:600}
-.ctl .base{color:var(--muted);font-size:10.5px;font-weight:400;margin-right:5px}
-.ctl input{width:100%;accent-color:var(--accent);margin:0;height:16px;display:block}
-.fixed{font-size:11px;line-height:1.3;color:var(--muted);margin:2px 0 4px}
-button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-#reset{width:100%;margin:0 0 6px;padding:4px 8px;font-size:12px;font-weight:600;color:var(--accent);border-color:var(--accent)}
-button:hover{background:var(--panel)}
-.legend{font-size:11px;line-height:1.45;color:var(--muted);margin-top:6px;border-top:1px solid var(--line);padding-top:5px}
-.legend svg{vertical-align:middle}
-.diagram{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.diagram svg{display:block;width:100%;height:auto;max-height:calc(100vh - 56px)}
-@media (max-width:900px){.diagram svg{min-width:820px;max-height:none}}
-svg text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.note{max-width:1900px;margin:0 auto;padding:0 16px 32px}
-.note section{max-width:900px}
-.note h2{font-size:17px;margin:18px 0 6px}
-.note p,.note li{margin:4px 0}
-.muted{color:var(--muted)}
+html{background:var(--page)}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:linear-gradient(100deg,#10263f 0%,#1b4470 60%,#24598f 100%);color:#fff}
+.bar{max-width:1900px;margin:0 auto;padding:7px 18px;min-height:46px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+h1{font-size:18px;line-height:1.25;font-weight:650;margin:0}
+.by{margin:0;font-size:13px;color:#c7d8ec}
+.dl{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:#fff;color:var(--navy);font-size:13px;line-height:1.3;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s}
+.dl:hover{background:#dcebfb}
+.dl svg{display:block}
+main{max-width:1900px;margin:0 auto;padding:10px 14px 12px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;align-items:stretch}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px rgba(21,34,56,.07);display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.controls h2{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.3;font-weight:650;margin:0 0 clamp(3px,calc((100vh - 580px)*.04),10px);color:var(--ink)}
+.controls h2::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.grp.c{--c:var(--dd)} .grp.p{--c:var(--ss)}
+.ctl{margin:0 0 clamp(3px,calc((100vh - 580px)*.055),16px)}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12px;line-height:1.3;white-space:nowrap;color:var(--text)}
+.ctl .val{font-variant-numeric:tabular-nums;font-weight:700;font-size:12.5px;color:var(--ink)}
+.ctl.on .val{color:var(--c)}
+.ctl .base{color:var(--muted);font-size:10.5px;margin-right:6px;font-variant-numeric:tabular-nums}
+.ctl input{-webkit-appearance:none;appearance:none;width:100%;height:16px;margin:0;display:block;background:none;cursor:pointer}
+.ctl input:focus{outline:none}
+.ctl input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:
+  linear-gradient(#7d8aa0,#7d8aa0) calc(6px + (100% - 12px)*var(--b)) 50%/2px 12px no-repeat,
+  linear-gradient(var(--c),var(--c)) 0 50%/calc(7px + (100% - 14px)*var(--f)) 4px no-repeat,
+  linear-gradient(#dfe5ee,#dfe5ee) 0 50%/100% 4px no-repeat}
+.ctl input::-moz-range-track{height:14px;border-radius:7px;background:
+  linear-gradient(#7d8aa0,#7d8aa0) calc(6px + (100% - 12px)*var(--b)) 50%/2px 12px no-repeat,
+  linear-gradient(var(--c),var(--c)) 0 50%/calc(7px + (100% - 14px)*var(--f)) 4px no-repeat,
+  linear-gradient(#dfe5ee,#dfe5ee) 0 50%/100% 4px no-repeat}
+.ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 1px 3px rgba(21,34,56,.28)}
+.ctl input::-moz-range-thumb{box-sizing:border-box;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 1px 3px rgba(21,34,56,.28)}
+.ctl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(42,120,214,.28)}
+.ctl input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(42,120,214,.28)}
+.fixed{font-size:11px;line-height:1.3;color:var(--muted)}
+#reset{font:inherit;width:100%;margin:0;padding:6px 8px;font-size:12.5px;line-height:1.3;font-weight:600;color:#fff;background:var(--navy);border:0;border-radius:8px;cursor:pointer;transition:background .15s}
+#reset:hover{background:#24598f}
+#reset:focus-visible,.dl:focus-visible{outline:3px solid #8fbdf2;outline-offset:2px}
+.legend{font-size:11px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.legend svg{vertical-align:middle;margin-right:4px}
+.diagram{overflow-x:auto;min-width:0}
+.diagram svg{display:block;width:100%;height:auto;max-height:calc(100vh - 68px)}
+@media (max-width:900px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .diagram svg{min-width:900px;max-height:none}
+  .dl{margin-left:0}
+}
+@media (min-width:1500px) and (min-height:800px){
+  main{grid-template-columns:290px minmax(0,1fr)}
+  .controls{padding:14px 16px}
+  .ctl .top{font-size:14px} .ctl .val{font-size:15px} .ctl .base{font-size:12.5px}
+  .controls h2{font-size:15px} .fixed,.legend{font-size:12.5px}
+  #reset{font-size:14px;padding:9px}
+  .ctl{margin-bottom:clamp(8px,calc((100vh - 700px)*.075),22px)}
+}
+.nw{white-space:nowrap}
+svg text{font-family:inherit;font-variant-numeric:tabular-nums}
+.card{filter:drop-shadow(0 1px 2px rgba(21,34,56,.08))}
+.note{max-width:1900px;margin:0 auto;padding:4px 14px 28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.cards{grid-template-columns:minmax(0,1fr)}}
+.cards section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px rgba(21,34,56,.07);color:var(--text);font-size:14.5px}
+.cards h2{font-size:16px;margin:0 0 8px;color:var(--ink);font-weight:650}
+.cards p{margin:0 0 8px}
+.cards ol,.cards ul{margin:0;padding-left:20px}
+.cards li{margin:0 0 8px}
+.cards li::marker{color:var(--dd);font-weight:600}
+.cards sub,.cards sup,.fixed sub{line-height:0}
+.muted{color:var(--muted);font-size:13px;margin:12px 4px 0}
 </style>
 </head>
 <body>
-<header>
+<header><div class="bar">
   <h1>Alat Peraga Analisis Keseimbangan Parsial Jangka Pendek</h1>
   <p class="by">oleh Arief Anshory Yusuf (Universitas Padjadjaran)</p>
-</header>
+  <a class="dl" id="download" href="partial-equilibrium-1.01.xlsx" download><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.5v7M4 6l3 3 3-3M1.5 12.5h11"/></svg>Unduh file Excel</a>
+</div></header>
 
 <main>
   <aside class="controls" id="controls">
     <button id="reset" type="button">↺ Kembalikan parameter awal</button>
-    <h2>Konsumen</h2>
-    <div id="grp-c"></div>
-    <div class="fixed">Harga barang lain p<sub>z</sub> = 1 (tetap)</div>
-    <h2>Produsen</h2>
-    <div id="grp-p"></div>
+    <div class="grp c">
+      <h2>Konsumen</h2>
+      <div id="grp-c"></div>
+      <div class="fixed">Harga barang lain p<sub>z</sub> = 1 (tetap)</div>
+    </div>
+    <div class="grp p">
+      <h2>Produsen</h2>
+      <div id="grp-p"></div>
+    </div>
     <div class="legend">
-      <div><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4"/></svg> Awal (nilai dasar)</div>
-      <div><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--ink)" stroke-width="2.6"/></svg> Akhir (setelah perubahan)</div>
-      <div><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="var(--guide)" stroke-width="1" stroke-dasharray="2 3"/></svg> Garis bantu keseimbangan</div>
+      <div><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="#637089" stroke-width="1.7" stroke-dasharray="5 4"/></svg>Awal (nilai dasar)</div>
+      <div><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="#152238" stroke-width="2.6" stroke-linecap="round"/></svg>Akhir (setelah perubahan)</div>
+      <div><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="#76839a" stroke-width="1.3" stroke-dasharray="2 3"/></svg>Garis bantu keseimbangan</div>
     </div>
   </aside>
 
-  <div class="diagram"><svg id="fig" viewBox="16 30 1274 785" role="img" aria-label="Diagram keseimbangan parsial"></svg></div>
+  <div class="diagram"><svg id="fig" viewBox="-6 -4 1492 824" role="img" aria-label="Diagram keseimbangan parsial"></svg></div>
 </main>
 
 <div class="note">
+<div class="cards">
 <section>
   <h2>Tujuan</h2>
   <p>Alat peraga ini mendemonstrasikan keseimbangan parsial jangka pendek, yaitu kondisi keseimbangan (ekuilibrium) antara permintaan pasar dan penawaran pasar sebuah barang, beserta kondisi pelaku ekonomi representatif (konsumen dan produsen) yang mewakilinya. Semuanya ditampilkan dalam satu diagram yang saling terkait.</p>
   <p>Untuk mata kuliah pengantar, mahasiswa bisa langsung menggunakan diagram untuk melihat efek dari berbagai parameter atau variabel. Untuk mata kuliah lanjutan, mahasiswa bisa membaca catatan terpisah tentang bagaimana diagram-diagram tersebut diturunkan.</p>
   <p>Geser slider di sebelah kiri. Garis putus-putus menunjukkan kondisi awal. Garis tebal menunjukkan kondisi akhir.</p>
-
+</section>
+<section>
   <h2>Asumsi</h2>
   <ol>
     <li>Terdapat H konsumen identik yang memaksimumkan utility Cobb-Douglas u = q<sub>d</sub><sup>θ</sup> z<sup>1−θ</sup> dengan kendala anggaran y = p q<sub>d</sub> + p<sub>z</sub> z. Di sini q<sub>d</sub> adalah jumlah barang q, z adalah jumlah barang z, y adalah pendapatan, p adalah harga barang q dan p<sub>z</sub> adalah harga barang z.</li>
     <li>Terdapat N produsen identik dengan teknologi produksi Cobb-Douglas q<sub>s</sub> = K<sup>α</sup> L<sup>β</sup>. Produsen memaksimumkan profit jangka pendek, yaitu profit = TR − SC = p q<sub>s</sub> − [rK + w (q<sub>s</sub>/K<sup>α</sup>)<sup>1/β</sup>]. Di sini TR adalah total revenue (penerimaan), SC adalah short-run cost (biaya jangka pendek), r adalah sewa kapital, K adalah jumlah kapital, w adalah upah dan q<sub>s</sub> adalah jumlah output yang diproduksi (supply).</li>
     <li>Jangka pendek adalah kondisi di mana perusahaan hanya bisa mengubah input tenaga kerja dan tidak bisa mengubah kapital.</li>
   </ol>
-
+</section>
+<section>
   <h2>Persamaan yang digunakan</h2>
   <ul>
-    <li>Permintaan individu: q<sub>d</sub> = θy/p. Permintaan barang lain: z = (1−θ)y/p<sub>z</sub>.</li>
+    <li>Permintaan individu: q<sub>d</sub> = θy/p. Permintaan barang lain: <span class="nw">z = (1−θ)y/p<sub>z</sub></span>.</li>
     <li>Permintaan pasar: Q<sub>d</sub> = Hθy/p.</li>
     <li>Penawaran produsen individu (dari p = MC): q<sub>s</sub> = (βpK<sup>α/β</sup>/w)<sup>β/(1−β)</sup>. Penawaran pasar: Q<sub>s</sub> = N q<sub>s</sub>.</li>
     <li>Harga keseimbangan (Q<sub>d</sub> = Q<sub>s</sub>): P = (Hθy/N)<sup>1−β</sup> (w/(βK<sup>α/β</sup>))<sup>β</sup>.</li>
     <li>Biaya rata-rata: AC = SC/q<sub>s</sub>. Sewa kapital r hanya mengubah biaya tetap rK, sehingga r tidak mengubah harga dan kuantitas keseimbangan jangka pendek.</li>
   </ul>
-  <p class="muted">Versi web dari alat peraga Excel <i>partial-equilibrium-1.01.xlsx</i>. Persamaan dan nilai awal sama dengan file Excel.</p>
 </section>
+</div>
+<p class="muted">Versi web dari alat peraga Excel partial-equilibrium-1.01.xlsx. Persamaan dan nilai awal sama dengan file Excel.</p>
 </div>
 
 <script>
@@ -104,7 +147,7 @@ svg text{fill:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,A
 "use strict";
 var PZ = 1;
 var BASE = {theta:0.5, y:50, H:100, w:0.5, alpha:0.6, beta:0.4, K:2, r:5, N:100};
-// slider ranges follow the Excel scroll bars; the lower ends are moved off zero to avoid division by zero
+// slider ranges follow the Excel scroll bars; ends that cause division by zero are excluded
 var DEFS = [
   {k:"theta", grp:"c", label:"Parameter utility", sym:"θ", min:0.01, max:0.99, step:0.01, dec:2},
   {k:"y",     grp:"c", label:"Pendapatan",        sym:"y", min:1,    max:100,  step:1,    dec:0},
@@ -120,7 +163,7 @@ var cur = Object.assign({}, BASE);
 
 function fmt(v, d){
   if (!isFinite(v)) return "–";
-  return v.toLocaleString("id-ID", {minimumFractionDigits:d, maximumFractionDigits:d});
+  return v.toLocaleString("id-ID", {minimumFractionDigits:d, maximumFractionDigits:d}).replace("-", "−");
 }
 
 // ---------- model ----------
@@ -153,24 +196,29 @@ function el(tag, attrs, parent){
   return e;
 }
 function txt(x, y, s, attrs, parent){
-  var a = Object.assign({x:x, y:y, "font-size":13}, attrs || {});
+  var a = Object.assign({x:x, y:y, "font-size":14, fill:"var(--ink)"}, attrs || {});
   var t = el("text", a, parent); t.textContent = s; return t;
 }
 
-// panel layout: three columns, two rows; panels in one row share the price axis,
-// panels in one column share the quantity axis
-var COL = [[80,410],[515,845],[945,1275]];
-var ROW = [[60,350],[480,770]];
-function panel(id, c, r, xmax, ymin, ymax, xstep, ystep, title, xlab, ylab){
-  return {id:id, x0:COL[c][0], x1:COL[c][1], y0:ROW[r][1], y1:ROW[r][0],
-          xmax:xmax, ymin:ymin, ymax:ymax, xstep:xstep, ystep:ystep, title:title, xlab:xlab, ylab:ylab};
+// cards: three columns, two rows; plots in one row share the price axis,
+// plots in one column share the quantity axis
+var CW = 482, CH = 400, CX = [0, 499, 998], CY = [0, 416];
+var ML = 66, MR = 24, MT = 70, MB = 54;
+function panel(id, c, r, xmax, ymin, ymax, xstep, ystep, title, xlab, ylab, keys){
+  return {id:id, cx:CX[c], cy:CY[r], x0:CX[c]+ML, x1:CX[c]+CW-MR, y0:CY[r]+CH-MB, y1:CY[r]+MT,
+          xmax:xmax, ymin:ymin, ymax:ymax, xstep:xstep, ystep:ystep, title:title, xlab:xlab, ylab:ylab, keys:keys};
 }
 var PANELS = {
-  cons: panel("cons", 0, 0, 20, 0, 100, 5, 20, "Pilihan konsumen", "q, permintaan individu", "z, barang lain"),
-  ind:  panel("ind",  0, 1, 20, 0, 10, 5, 2, "Permintaan individu", "q, permintaan individu", "p, harga"),
-  mkt:  panel("mkt",  1, 1, 1000, 0, 10, 200, 2, "Permintaan dan penawaran pasar", "Q, kuantitas pasar", "p, harga"),
-  firm: panel("firm", 2, 1, 10, 0, 10, 2, 2, "Produsen individu: harga, MC, AC", "q, penawaran produsen individu", "p, MC, AC"),
-  prof: panel("prof", 2, 0, 10, -25, 75, 2, 25, "Produsen individu: penerimaan, biaya, profit", "q, penawaran produsen individu", "penerimaan, biaya, profit")
+  cons: panel("cons", 0, 0, 20, 0, 100, 5, 20, "Pilihan konsumen", "q, permintaan individu", "z, barang lain",
+    [["var(--ic)","kurva indiferen"],["var(--bl)","garis anggaran"]]),
+  ind:  panel("ind",  0, 1, 20, 0, 10, 5, 2, "Permintaan individu", "q, permintaan individu", "p, harga",
+    [["var(--dd)","permintaan"]]),
+  mkt:  panel("mkt",  1, 1, 1000, 0, 10, 200, 2, "Permintaan dan penawaran pasar", "Q, kuantitas pasar", "p, harga",
+    [["var(--dd)","DD (permintaan)"],["var(--ss)","SS (penawaran)"]]),
+  firm: panel("firm", 2, 1, 10, 0, 10, 2, 2, "Produsen individu: harga, MC, AC", "q, penawaran produsen individu", "p, MC, AC",
+    [["var(--ss)","MC (penawaran)"],["var(--ac)","AC"]]),
+  prof: panel("prof", 2, 0, 10, -25, 75, 2, 25, "Produsen individu: penerimaan, biaya, profit", "q, penawaran produsen individu", "penerimaan, biaya, profit",
+    [["var(--tr)","penerimaan (TR)"],["var(--ac)","biaya (SC)"],["var(--pi)","profit"]])
 };
 function sx(P, v){ return P.x0 + (v/P.xmax)*(P.x1-P.x0); }
 function sy(P, v){ return P.y0 - ((v-P.ymin)/(P.ymax-P.ymin))*(P.y0-P.y1); }
@@ -195,73 +243,115 @@ function sample(a, b, n, f){
 
 // static layers
 var defs = el("defs", {});
+var layerCards = el("g", {});
 var layerAxes = el("g", {});
 var layerGuide = el("g", {});
 var layerCurves = el("g", {});
 var layerPts = el("g", {});
 var layerTable = el("g", {});
+var BOXES = [];   // text boxes that the guide lines must not touch
 
+function card(x, y){
+  el("rect", {x:x, y:y, width:CW, height:CH, rx:12, fill:"var(--card)", stroke:"var(--line)", "class":"card"}, layerCards);
+}
+function block(t, vertical){
+  var b = t.getBBox();
+  if (vertical){
+    var mx = +t.getAttribute("x"), my = +t.getAttribute("y"), w = b.width, h = b.height;
+    BOXES.push({x:mx-h, y:my-w/2, w:h+6, h:w});
+  } else BOXES.push({x:b.x, y:b.y, w:b.width, h:b.height});
+}
+card(CX[1], CY[0]);
 Object.keys(PANELS).forEach(function(k){
   var P = PANELS[k];
   var cp = el("clipPath", {id:"clip-"+k}, defs);
   el("rect", {x:P.x0, y:P.y1, width:P.x1-P.x0, height:P.y0-P.y1}, cp);
+  card(P.cx, P.cy);
   var g = el("g", {}, layerAxes);
-  // grid and ticks
   for (var v=0; v<=P.xmax+1e-9; v+=P.xstep){
     var X = sx(P,v);
-    el("line", {x1:X, y1:P.y0, x2:X, y2:P.y1, stroke:"var(--line)", "stroke-width":0.7}, g);
-    txt(X, P.y0+16, fmt(v,0), {"text-anchor":"middle", "font-size":11, fill:"var(--muted)"}, g);
+    if (v > 0) el("line", {x1:X, y1:P.y0, x2:X, y2:P.y1, stroke:"var(--grid)", "stroke-width":1}, g);
+    block(txt(X, P.y0+19, fmt(v,0), {"text-anchor":"middle", "font-size":13, fill:"var(--muted)"}, g));
   }
   for (var w=P.ymin; w<=P.ymax+1e-9; w+=P.ystep){
     var Y = sy(P,w);
-    el("line", {x1:P.x0, y1:Y, x2:P.x1, y2:Y, stroke:"var(--line)", "stroke-width":0.7}, g);
-    txt(P.x0-6, Y+4, fmt(w,0), {"text-anchor":"end", "font-size":11, fill:"var(--muted)"}, g);
+    if (w > P.ymin) el("line", {x1:P.x0, y1:Y, x2:P.x1, y2:Y, stroke:"var(--grid)", "stroke-width":1}, g);
+    block(txt(P.x0-8, Y+4.5, fmt(w,0), {"text-anchor":"end", "font-size":13, fill:"var(--muted)"}, g));
   }
-  if (P.ymin < 0){
-    el("line", {x1:P.x0, y1:sy(P,0), x2:P.x1, y2:sy(P,0), stroke:"var(--axis)", "stroke-width":1}, g);
-  }
-  el("line", {x1:P.x0, y1:P.y0, x2:P.x1, y2:P.y0, stroke:"var(--axis)", "stroke-width":1.2}, g);
-  el("line", {x1:P.x0, y1:P.y0, x2:P.x0, y2:P.y1, stroke:"var(--axis)", "stroke-width":1.2}, g);
-  txt((P.x0+P.x1)/2, P.y1-12, P.title, {"text-anchor":"middle", "font-size":14, "font-weight":600}, g);
-  txt((P.x0+P.x1)/2, P.y0+36, P.xlab, {"text-anchor":"middle", "font-size":12, fill:"var(--muted)"}, g);
-  var ly = (P.y0+P.y1)/2, lx = P.x0-44;
-  txt(lx, ly, P.ylab, {"text-anchor":"middle", "font-size":12, fill:"var(--muted)", transform:"rotate(-90 "+lx+" "+ly+")"}, g);
+  if (P.ymin < 0) el("line", {x1:P.x0, y1:sy(P,0), x2:P.x1, y2:sy(P,0), stroke:"var(--axis)", "stroke-width":1.2}, g);
+  el("line", {x1:P.x0, y1:P.y0, x2:P.x1, y2:P.y0, stroke:"var(--axis)", "stroke-width":1.4}, g);
+  el("line", {x1:P.x0, y1:P.y0, x2:P.x0, y2:P.y1, stroke:"var(--axis)", "stroke-width":1.4}, g);
+  var mid = P.cx + CW/2;
+  block(txt(mid, P.cy+29, P.title, {"text-anchor":"middle", "font-size":17, "font-weight":650}, g));
+  block(txt((P.x0+P.x1)/2, P.y0+41, P.xlab, {"text-anchor":"middle", "font-size":14, fill:"var(--text)"}, g));
+  var ly = (P.y0+P.y1)/2, lx = P.x0-43;
+  block(txt(lx, ly, P.ylab, {"text-anchor":"middle", "font-size":14, fill:"var(--text)", transform:"rotate(-90 "+lx+" "+ly+")"}, g), true);
+  // key row between the title and the plot
+  var items = P.keys.map(function(it){
+    var t = txt(0, P.cy+53, it[1], {"font-size":14, fill:"var(--text)"}, g);
+    return {t:t, c:it[0], w:t.getComputedTextLength()};
+  });
+  var total = items.reduce(function(a, it){ return a + 28 + it.w; }, 0) + 22*(items.length-1);
+  var kx = mid - total/2;
+  items.forEach(function(it){
+    el("line", {x1:kx+1.5, y1:P.cy+48.5, x2:kx+20, y2:P.cy+48.5, stroke:it.c, "stroke-width":3, "stroke-linecap":"round"}, g);
+    it.t.setAttribute("x", kx+28);
+    BOXES.push({x:kx, y:P.cy+40, w:28+it.w, h:17});
+    kx += 28 + it.w + 22;
+  });
 });
 
 // ---------- draw dynamic content ----------
-function curve(P, pts, color, base, label){
+function curve(P, pts, color, base){
   var d = pathFrom(P, pts);
   if (!d) return;
   var a = {d:d, fill:"none", stroke:color, "clip-path":"url(#clip-"+P.id+")", "stroke-linejoin":"round"};
-  if (base){ a["stroke-width"] = 1.6; a["stroke-dasharray"] = "6 4"; a.opacity = 0.75; }
-  else { a["stroke-width"] = 2.6; }
+  if (base){ a["stroke-width"] = 1.7; a["stroke-dasharray"] = "6 4"; a.opacity = 0.65; }
+  else { a["stroke-width"] = 2.8; }
   el("path", a, layerCurves);
 }
 function dot(P, x, y, color, base){
   if (!isFinite(x) || !isFinite(y)) return;
   if (x < 0 || x > P.xmax || y < P.ymin || y > P.ymax) return;
-  el("circle", {cx:sx(P,x), cy:sy(P,y), r: base ? 4 : 5.5,
-    fill: base ? "var(--bg)" : color, stroke:color, "stroke-width":2}, layerPts);
+  var cx = sx(P,x), cy = sy(P,y);
+  if (base) el("circle", {cx:cx, cy:cy, r:4.5, fill:"#fff", stroke:color, "stroke-width":2}, layerPts);
+  else el("circle", {cx:cx, cy:cy, r:6.5, fill:color, stroke:"#fff", "stroke-width":2}, layerPts);
+}
+// splits a guide line so that it never touches a text box
+function guide(fixed, a, b, vertical, base){
+  var cuts = [];
+  BOXES.forEach(function(o){
+    var lo = vertical ? o.x : o.y, hi = lo + (vertical ? o.w : o.h);
+    if (fixed > lo-4 && fixed < hi+4){
+      var s = vertical ? o.y : o.x;
+      cuts.push([s-4, s + (vertical ? o.h : o.w) + 4]);
+    }
+  });
+  cuts.sort(function(m,n){ return m[0]-n[0]; });
+  var pos = a;
+  function seg(u, v){
+    if (v - u < 2) return;
+    var at = vertical ? {x1:fixed, x2:fixed, y1:u, y2:v} : {x1:u, x2:v, y1:fixed, y2:fixed};
+    at.stroke = base ? "var(--guide0)" : "var(--guide1)";
+    at["stroke-width"] = 1.3; at["stroke-dasharray"] = "2 4"; at["class"] = "guide";
+    el("line", at, layerGuide);
+  }
+  cuts.forEach(function(c){
+    if (c[1] > a && c[0] < b){ seg(pos, Math.min(c[0], b)); pos = Math.max(pos, c[1]); }
+  });
+  seg(pos, b);
 }
 function vguide(Ptop, Pbot, v, base){
   if (!isFinite(v) || v < 0 || v > Pbot.xmax) return;
-  var X = sx(Pbot, v);
-  el("line", {x1:X, y1:Pbot.y0, x2:X, y2:Ptop.y1, stroke:"var(--guide)", "stroke-width": base ? 0.9 : 1.2,
-    "stroke-dasharray":"2 3"}, layerGuide);
+  guide(sx(Pbot, v), Ptop.y1, Pbot.y0, true, base);
 }
 function hguide(Pleft, Pright, v, base){
   if (!isFinite(v) || v < Pleft.ymin || v > Pleft.ymax) return;
-  var Y = sy(Pleft, v);
-  el("line", {x1:Pleft.x0, y1:Y, x2:Pright.x1, y2:Y, stroke:"var(--guide)", "stroke-width": base ? 0.9 : 1.2,
-    "stroke-dasharray":"2 3"}, layerGuide);
-}
-function tag(P, x, y, s, color, anchor){
-  txt(x, y, s, {fill:color, "font-size":13, "font-weight":600, "text-anchor":anchor || "start"}, layerCurves);
+  guide(sy(Pleft, v), Pleft.x0, Pright.x1, false, base);
 }
 
 function drawCase(m, base){
   var s = m.s, Pn = PANELS;
-  var ic = base ? "var(--muted)" : null;
   // guides
   vguide(Pn.cons, Pn.ind, m.q, base);
   vguide(Pn.prof, Pn.firm, m.qs, base);
@@ -286,7 +376,7 @@ function drawCase(m, base){
   curve(Pn.mkt, SS, "var(--ss)", base);
   dot(Pn.mkt, m.Q, m.P, "var(--ink)", base);
 
-  // firm: MC (= supply) and AC, price line
+  // firm: MC (= supply) and AC
   var MC = sample(0, 10, 500, function(q){ return [q, m.mc(q)]; });
   var AC = sample(0.02, 10, 500, function(q){ return [q, m.cost(q)/q]; });
   curve(Pn.firm, MC, "var(--ss)", base);
@@ -299,62 +389,46 @@ function drawCase(m, base){
   var Cc  = sample(0, 10, 500, function(q){ return [q, m.cost(q)]; });
   var PIc = sample(0, 10, 500, function(q){ return [q, m.P*q - m.cost(q)]; });
   curve(Pn.prof, TRc, "var(--tr)", base);
-  curve(Pn.prof, Cc, "var(--cost)", base);
+  curve(Pn.prof, Cc, "var(--ac)", base);
   curve(Pn.prof, PIc, "var(--pi)", base);
   dot(Pn.prof, m.qs, m.TR, "var(--tr)", base);
-  dot(Pn.prof, m.qs, m.C, "var(--cost)", base);
+  dot(Pn.prof, m.qs, m.C, "var(--ac)", base);
   dot(Pn.prof, m.qs, m.pi, "var(--pi)", base);
 }
 
-function curveLabels(){
-  var Pn = PANELS;
-  function key(P, row, color, s){
-    var x = P.x1 - 118, y = P.y1 + 16 + row*17;
-    el("rect", {x:x-5, y:y-13, width:122, height:17, fill:"var(--bg)", opacity:0.92}, layerCurves);
-    el("line", {x1:x, y1:y-4, x2:x+18, y2:y-4, stroke:color, "stroke-width":2.6}, layerCurves);
-    txt(x+24, y, s, {"font-size":12}, layerCurves);
-  }
-  key(Pn.cons, 0, "var(--ic)", "kurva indiferen");
-  key(Pn.cons, 1, "var(--bl)", "garis anggaran");
-  key(Pn.ind, 0, "var(--dd)", "permintaan");
-  key(Pn.mkt, 0, "var(--dd)", "DD (permintaan)");
-  key(Pn.mkt, 1, "var(--ss)", "SS (penawaran)");
-  key(Pn.firm, 0, "var(--ss)", "MC (penawaran)");
-  key(Pn.firm, 1, "var(--ac)", "AC");
-  key(Pn.prof, 0, "var(--tr)", "penerimaan (TR)");
-  key(Pn.prof, 1, "var(--cost)", "biaya (SC)");
-  key(Pn.prof, 2, "var(--pi)", "profit");
-}
-
 function drawTable(m0, m1){
-  var x0 = 520, y = 78;
-  txt(x0, y-20, "Hasil keseimbangan", {"font-size":14, "font-weight":600}, layerTable);
-  var cols = [x0, x0+175, x0+240, x0+310];
-  var head = ["", "Awal", "Akhir", "Ubah %"];
-  head.forEach(function(h,i){ txt(cols[i] + (i ? 50 : 0), y, h, {"font-size":12, fill:"var(--muted)", "text-anchor": i ? "end" : "start"}, layerTable); });
-  el("line", {x1:x0, y1:y+6, x2:x0+360, y2:y+6, stroke:"var(--line)"}, layerTable);
+  var x = CX[1], cx = x + CW/2, x0 = x + 26, x1 = x + CW - 26, y = 62, H = 31;
+  txt(cx, 29, "Hasil keseimbangan", {"text-anchor":"middle", "font-size":17, "font-weight":650}, layerTable);
+  var R = [x0+238, x0+322, x1-10];
+  ["Awal", "Akhir", "Ubah %"].forEach(function(h,i){
+    txt(R[i], y, h, {"font-size":13.5, fill:"var(--muted)", "text-anchor":"end", "font-weight":600}, layerTable);
+  });
+  el("line", {x1:x0, y1:y+10, x2:x1, y2:y+10, stroke:"var(--axis)", "stroke-width":1.2}, layerTable);
   var rows = [
     ["Harga keseimbangan, P", "P", 2],
     ["Kuantitas pasar, Q", "Q", 1],
     ["Permintaan individu, q", "q", 2],
     ["Barang lain, z", "z", 2],
     ["Utility, u", "u", 2],
-    ["Output per produsen, qₛ", "qs", 2],
+    ["Output per produsen, q", "qs", 2],
     ["Penerimaan, TR", "TR", 2],
     ["Biaya, SC", "C", 2],
     ["Biaya rata-rata, AC", "AC", 2],
     ["Profit", "pi", 2]
   ];
   rows.forEach(function(r, i){
-    var yy = y + 26 + i*24;
+    var top = y + 12 + i*H, yy = top + 21;
     var a = m0[r[1]], b = m1[r[1]];
     var ch = (Math.abs(a) > 1e-12) ? (b/a - 1)*100 : NaN;
-    if (i % 2 === 0) el("rect", {x:x0-4, y:yy-16, width:368, height:22, fill:"var(--panel)"}, layerTable);
-    txt(cols[0], yy, r[0], {"font-size":13}, layerTable);
-    txt(cols[1]+50, yy, fmt(a, r[2]), {"font-size":13, "text-anchor":"end"}, layerTable);
-    txt(cols[2]+50, yy, fmt(b, r[2]), {"font-size":13, "text-anchor":"end", "font-weight":600}, layerTable);
-    var chs = !isFinite(ch) ? "–" : (Math.abs(ch) < 0.005 ? "0,00" : (ch > 0 ? "+" : "") + fmt(ch, 2));
-    txt(cols[3]+50, yy, chs, {"font-size":13, "text-anchor":"end", fill:"var(--muted)"}, layerTable);
+    var same = !isFinite(ch) || Math.abs(ch) < 0.005;
+    if (i < 2) el("rect", {x:x0, y:top+1.5, width:x1-x0, height:H-3, rx:6, fill:"#eaf2fc"}, layerTable);
+    if (i > 2) el("line", {x1:x0, y1:top, x2:x1, y2:top, stroke:"var(--line)", "stroke-width":1}, layerTable);
+    var t = txt(x0+10, yy, r[0], {"font-size":15, fill:"var(--text)", "font-weight": i < 2 ? 600 : 400}, layerTable);
+    if (r[1] === "qs"){ el("tspan", {dy:4, "font-size":11}, t).textContent = "s"; }
+    txt(R[0], yy, fmt(a, r[2]), {"font-size":15, fill:"var(--muted)", "text-anchor":"end"}, layerTable);
+    txt(R[1], yy, fmt(b, r[2]), {"font-size":15, "text-anchor":"end", "font-weight":700}, layerTable);
+    var chs = !isFinite(ch) ? "–" : (same ? "0,00" : (ch > 0 ? "+" : "") + fmt(ch, Math.abs(ch) < 1000 ? 2 : 0));
+    txt(R[2], yy, chs, {"font-size":15, "text-anchor":"end", fill: same ? "var(--muted)" : "var(--ink)", "font-weight": same ? 400 : 600}, layerTable);
   });
 }
 
@@ -365,12 +439,18 @@ function render(){
   var m1 = model(cur);
   drawCase(mBase, true);
   drawCase(m1, false);
-  curveLabels();
   drawTable(mBase, m1);
 }
 
 // ---------- controls ----------
 var inputs = {};
+function show(d){
+  var inp = inputs[d.k];
+  document.getElementById("v-"+d.k).textContent = fmt(cur[d.k], d.dec);
+  inp.style.setProperty("--f", (cur[d.k]-d.min)/(d.max-d.min));
+  inp.style.setProperty("--b", (BASE[d.k]-d.min)/(d.max-d.min));
+  inp.parentNode.classList.toggle("on", Math.abs(cur[d.k]-BASE[d.k]) > 1e-9);
+}
 DEFS.forEach(function(d){
   var box = document.createElement("div"); box.className = "ctl";
   var id = "in-" + d.k;
@@ -378,19 +458,12 @@ DEFS.forEach(function(d){
     '<span><span class="base">awal '+fmt(BASE[d.k], d.dec)+'</span><span class="val" id="v-'+d.k+'"></span></span></div>' +
     '<input type="range" id="'+id+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" value="'+BASE[d.k]+'">';
   document.getElementById("grp-" + d.grp).appendChild(box);
-  var inp = box.querySelector("input");
-  inputs[d.k] = inp;
-  function upd(){
-    cur[d.k] = parseFloat(inp.value);
-    document.getElementById("v-"+d.k).textContent = fmt(cur[d.k], d.dec);
-    render();
-  }
-  inp.addEventListener("input", upd);
-  document.getElementById("v-"+d.k).textContent = fmt(BASE[d.k], d.dec);
+  inputs[d.k] = box.querySelector("input");
+  inputs[d.k].addEventListener("input", function(){ cur[d.k] = parseFloat(inputs[d.k].value); show(d); render(); });
+  show(d);
 });
 document.getElementById("reset").addEventListener("click", function(){
-  DEFS.forEach(function(d){ inputs[d.k].value = BASE[d.k]; cur[d.k] = BASE[d.k];
-    document.getElementById("v-"+d.k).textContent = fmt(BASE[d.k], d.dec); });
+  DEFS.forEach(function(d){ inputs[d.k].value = BASE[d.k]; cur[d.k] = BASE[d.k]; show(d); });
   render();
 });
 render();
